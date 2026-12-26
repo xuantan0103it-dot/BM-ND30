@@ -1,0 +1,75 @@
+{
+  "name": "bien-muc-7-truong-nd30",
+  "productName": "BienMuc7TruongND30",
+  "version": "1.0.0",
+  "description": "Biên mục 7 trường Nghị định 30",
+  "author": "Phạm Xuân Tân",
+  "private": true,
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "build:ui": "vite build",
+    "build:main": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --out-extension:.js=.cjs --outdir=dist/main",
+    "build": "npm run build:ui && npm run build:main",
+    "start": "npm run build && electron .",
+    "lint": "tsc --noEmit",
+    "dist": "npm run build && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "vn.trichxuat.bienmuc7",
+    "productName": "Biên mục 7 trường Nghị định 30",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "compression": "normal",
+    "electronLanguages": [
+      "vi",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "BienMuc7TruongND30"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Biên mục 7 trường Nghị định 30",
+      "artifactName": "BienMuc7TruongND30-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.546.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.1.14",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "xlsx-js-style": "^1.2.0"
+  },
+  "allowScripts": {
+    "electron": true,
+    "esbuild": true,
+    "electron-winstaller": false,
+    "protobufjs": false
+  }
+}
